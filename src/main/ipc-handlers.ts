@@ -2,6 +2,7 @@ import { ipcMain, dialog } from 'electron'
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { FileNode } from '../preload/index.d'
+import { getRecentFiles, addRecentFile } from './file-service'
 
 export function registerIpcHandlers() {
   ipcMain.handle('file:read', async (_event, filePath: string) => {
@@ -42,5 +43,13 @@ export function registerIpcHandlers() {
       properties: ['openDirectory']
     })
     return result.canceled ? null : result.filePaths[0]
+  })
+
+  ipcMain.handle('recent:get', async () => {
+    return getRecentFiles()
+  })
+
+  ipcMain.handle('recent:add', async (_event, filePath: string) => {
+    await addRecentFile(filePath)
   })
 }
