@@ -1,10 +1,25 @@
-export function App() {
+import { Titlebar } from './components/Titlebar'
+import { TabBar } from './components/TabBar'
+import { StatusBar } from './components/StatusBar'
+
+export function App(): React.JSX.Element {
   return (
     <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ height: '38px', background: '#181818', ...({ WebkitAppRegion: 'drag' } as React.CSSProperties) }} />
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
-        Mark
+      <Titlebar />
+      <TabBar />
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          overflow: 'hidden',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--text-muted)'
+        }}
+      >
+        Editor area
       </div>
+      <StatusBar />
     </div>
   )
 }
