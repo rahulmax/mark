@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerIpcHandlers } from './ipc-handlers'
 import { createMenu } from './menu'
+import { registerThemeHandlers } from './theme-service'
 
 function createWindow(): void {
   // Create the browser window.
@@ -56,6 +57,7 @@ app.whenReady().then(() => {
   })
 
   registerIpcHandlers()
+  registerThemeHandlers()
 
   createWindow()
 

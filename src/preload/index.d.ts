@@ -11,6 +11,8 @@ export interface MarkAPI {
   addRecentFile: (filePath: string) => Promise<void>
   getPlatform: () => string
   exportPDF: () => Promise<void>
+  getSystemTheme: () => Promise<'light' | 'dark'>
+  onThemeChanged: (callback: (theme: 'light' | 'dark') => void) => () => void
 }
 
 export interface FileNode {

@@ -15,7 +15,13 @@ const api: MarkAPI = {
   getRecentFiles: () => ipcRenderer.invoke('recent:get'),
   addRecentFile: (filePath) => ipcRenderer.invoke('recent:add', filePath),
   getPlatform: () => process.platform,
-  exportPDF: () => ipcRenderer.invoke('export:pdf')
+  exportPDF: () => ipcRenderer.invoke('export:pdf'),
+  getSystemTheme: () => ipcRenderer.invoke('theme:getSystem'),
+  onThemeChanged: (callback): (() => void) => {
+    const handler = (_event: unknown, theme: 'light' | 'dark'): void => callback(theme)
+    ipcRenderer.on('theme:changed', handler)
+    return () => ipcRenderer.removeListener('theme:changed', handler)
+  }
 }
 
 contextBridge.exposeInMainWorld('api', api)
