@@ -8,6 +8,7 @@ import { Outline } from './components/Outline'
 import { useKeybindings } from './hooks/use-keybindings'
 import { useEditorStore } from './store/editor-store'
 import { useUIStore } from './store/ui-store'
+import { CommandPalette } from './components/CommandPalette'
 
 export function App(): React.JSX.Element {
   useKeybindings()
@@ -56,6 +57,7 @@ export function App(): React.JSX.Element {
         <Outline />
       </div>
       <StatusBar />
+      <CommandPalette />
     </div>
   )
 }
