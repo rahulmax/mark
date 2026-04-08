@@ -1,5 +1,6 @@
 import { useEditorStore } from '../store/editor-store'
 import { WysiwygEditor } from './WysiwygEditor'
+import { SourceEditor } from './SourceEditor'
 
 export function EditorPanel(): React.JSX.Element {
   const activeTabId = useEditorStore((s) => s.activeTabId)
@@ -27,10 +28,11 @@ export function EditorPanel(): React.JSX.Element {
     )
   }
 
-  // Source mode placeholder — will be implemented in Task 11
   return (
-    <div className="editor-empty">
-      <p>Source mode (coming soon)</p>
-    </div>
+    <SourceEditor
+      key={`source-${activeTab.id}`}
+      content={activeTab.content}
+      onChange={(value) => updateContent(activeTab.id, value)}
+    />
   )
 }

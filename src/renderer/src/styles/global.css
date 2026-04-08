@@ -305,3 +305,13 @@ body {
   font-size: 14px;
   background: var(--editor-bg);
 }
+
+.source-editor {
+  flex: 1;
+  overflow: hidden;
+  background: var(--editor-bg);
+}
+
+.source-editor .cm-editor {
+  height: 100%;
+}
