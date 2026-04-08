@@ -1,0 +1,132 @@
+<h2>Mark — UI Layout</h2>
+<p class="subtitle">Near-invisible chrome, content-first interface</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">Default View — WYSIWYG with File Tree</div>
+    <div class="mockup-body" style="padding: 0; font-family: system-ui; background: #1e1e1e; min-height: 420px; display: flex; flex-direction: column;">
+
+      <!-- Titlebar -->
+      <div style="height: 38px; background: #181818; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid #2a2a2a; flex-shrink: 0;">
+        <div style="display: flex; gap: 8px; margin-right: 16px;">
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></div>
+        </div>
+        <span style="color: #666; font-size: 13px; flex: 1; text-align: center;">README.md — ~/Projects/mark</span>
+      </div>
+
+      <!-- Tabs -->
+      <div style="height: 36px; background: #1a1a1a; display: flex; align-items: stretch; border-bottom: 1px solid #2a2a2a; flex-shrink: 0; padding-left: 0;">
+        <div style="display: flex; align-items: center; padding: 0 16px; background: #1e1e1e; border-right: 1px solid #2a2a2a; color: #ccc; font-size: 13px; gap: 8px;">
+          README.md <span style="color: #555; font-size: 11px; cursor: pointer;">×</span>
+        </div>
+        <div style="display: flex; align-items: center; padding: 0 16px; color: #666; font-size: 13px; gap: 8px; border-right: 1px solid #2a2a2a;">
+          CHANGELOG.md <span style="color: #444; font-size: 11px;">×</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex: 1;">
+        <!-- File Tree Sidebar -->
+        <div style="width: 200px; background: #181818; border-right: 1px solid #2a2a2a; padding: 12px 0; flex-shrink: 0; font-size: 13px; color: #888;">
+          <div style="padding: 4px 16px; color: #555; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Explorer</div>
+          <div style="padding: 5px 16px; color: #ccc; background: rgba(255,255,255,0.05);">📄 README.md</div>
+          <div style="padding: 5px 16px;">📄 CHANGELOG.md</div>
+          <div style="padding: 5px 16px;">📁 docs/</div>
+          <div style="padding: 5px 28px; font-size: 12px;">📄 guide.md</div>
+          <div style="padding: 5px 28px; font-size: 12px;">📄 api.md</div>
+          <div style="padding: 5px 16px;">📁 src/</div>
+          <div style="padding: 5px 16px;">📄 package.json</div>
+        </div>
+
+        <!-- Editor Area -->
+        <div style="flex: 1; padding: 40px 64px; color: #d4d4d4; line-height: 1.7; overflow-y: auto;">
+          <h1 style="color: #e0e0e0; font-size: 28px; font-weight: 600; margin: 0 0 8px 0; letter-spacing: -0.5px;">Mark</h1>
+          <p style="color: #888; margin: 0 0 24px 0;">A lightweight, cross-platform Markdown editor.</p>
+
+          <h2 style="color: #ccc; font-size: 20px; font-weight: 600; margin: 24px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #333;">Features</h2>
+          <ul style="padding-left: 20px; margin: 0 0 16px 0;">
+            <li style="margin: 6px 0; color: #b8b8b8;">WYSIWYG editing with inline rendering</li>
+            <li style="margin: 6px 0; color: #b8b8b8;">Source mode toggle for raw Markdown</li>
+            <li style="margin: 6px 0; color: #b8b8b8;">LaTeX math and Mermaid diagrams</li>
+          </ul>
+
+          <h2 style="color: #ccc; font-size: 20px; font-weight: 600; margin: 24px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #333;">Installation</h2>
+          <div style="background: #161616; border: 1px solid #2a2a2a; border-radius: 6px; padding: 14px 18px; font-family: 'SF Mono', monospace; font-size: 13px; color: #9cdcfe; margin: 8px 0;">
+            pnpm install mark-editor
+          </div>
+
+          <p style="margin: 16px 0; color: #b8b8b8;">See the <span style="color: #6ab0f3; text-decoration: underline; text-underline-offset: 3px;">documentation</span> for more details.</p>
+        </div>
+
+        <!-- Outline Panel -->
+        <div style="width: 180px; background: #181818; border-left: 1px solid #2a2a2a; padding: 12px 0; flex-shrink: 0; font-size: 13px; color: #888;">
+          <div style="padding: 4px 16px; color: #555; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Outline</div>
+          <div style="padding: 5px 16px; color: #ccc;">Mark</div>
+          <div style="padding: 5px 24px; font-size: 12px;">Features</div>
+          <div style="padding: 5px 24px; font-size: 12px;">Installation</div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div style="height: 24px; background: #181818; border-top: 1px solid #2a2a2a; display: flex; align-items: center; padding: 0 16px; font-size: 11px; color: #555; flex-shrink: 0; justify-content: space-between;">
+        <span>Ln 12, Col 4</span>
+        <span style="display: flex; gap: 16px;">
+          <span>UTF-8</span>
+          <span>Markdown</span>
+          <span>WYSIWYG</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">Focused Mode (no sidebar)</div>
+      <div class="mockup-body" style="padding: 0; background: #1e1e1e; min-height: 200px; display: flex; flex-direction: column;">
+        <div style="height: 38px; background: #181818; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid #2a2a2a;">
+          <div style="display: flex; gap: 8px; margin-right: 16px;">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></div>
+          </div>
+          <span style="color: #666; font-size: 13px; flex: 1; text-align: center;">README.md</span>
+        </div>
+        <div style="flex: 1; padding: 40px 80px; color: #d4d4d4; line-height: 1.7;">
+          <h1 style="color: #e0e0e0; font-size: 28px; font-weight: 600; margin: 0 0 8px 0;">Mark</h1>
+          <p style="color: #888; margin: 0 0 24px 0;">A lightweight Markdown editor.</p>
+          <h2 style="color: #ccc; font-size: 20px; margin: 24px 0 12px 0; border-bottom: 1px solid #333; padding-bottom: 4px;">Features</h2>
+          <ul style="padding-left: 20px; color: #b8b8b8;">
+            <li style="margin: 6px 0;">WYSIWYG editing</li>
+            <li style="margin: 6px 0;">Source mode toggle</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Source Mode</div>
+      <div class="mockup-body" style="padding: 0; background: #1e1e1e; min-height: 200px; display: flex; flex-direction: column;">
+        <div style="height: 38px; background: #181818; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid #2a2a2a;">
+          <div style="display: flex; gap: 8px; margin-right: 16px;">
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e;"></div>
+            <div style="width: 12px; height: 12px; border-radius: 50%; background: #28c840;"></div>
+          </div>
+          <span style="color: #666; font-size: 13px; flex: 1; text-align: center;">README.md — Source</span>
+        </div>
+        <div style="flex: 1; padding: 20px 24px; font-family: 'SF Mono', monospace; font-size: 13px; color: #d4d4d4; line-height: 1.6;">
+          <div><span style="color: #555;">1</span>  <span style="color: #569cd6;"># </span><span style="color: #e0e0e0;">Mark</span></div>
+          <div><span style="color: #555;">2</span></div>
+          <div><span style="color: #555;">3</span>  <span style="color: #b8b8b8;">A lightweight Markdown editor.</span></div>
+          <div><span style="color: #555;">4</span></div>
+          <div><span style="color: #555;">5</span>  <span style="color: #569cd6;">## </span><span style="color: #ccc;">Features</span></div>
+          <div><span style="color: #555;">6</span></div>
+          <div><span style="color: #555;">7</span>  <span style="color: #569cd6;">- </span><span style="color: #b8b8b8;">WYSIWYG editing</span></div>
+          <div><span style="color: #555;">8</span>  <span style="color: #569cd6;">- </span><span style="color: #b8b8b8;">Source mode toggle</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

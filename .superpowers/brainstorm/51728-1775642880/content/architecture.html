@@ -1,0 +1,94 @@
+<h2>Mark — Architecture Overview</h2>
+<p class="subtitle">Electron + Milkdown WYSIWYG Markdown Editor</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">System Architecture</div>
+    <div class="mockup-body" style="padding: 32px; font-family: system-ui;">
+      <div style="display: flex; gap: 24px; align-items: stretch;">
+
+        <!-- Main Process -->
+        <div style="flex: 1; border: 2px solid #666; border-radius: 12px; padding: 20px; background: #1a1a2e;">
+          <div style="font-weight: 700; font-size: 14px; margin-bottom: 16px; color: #e0e0e0; text-transform: uppercase; letter-spacing: 1px;">Main Process (Node.js)</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+              <strong style="color: #e0e0e0;">File System</strong><br>
+              Read/write .md files, watch directories, recent files
+            </div>
+            <div style="background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+              <strong style="color: #e0e0e0;">Window Manager</strong><br>
+              Native window, frameless titlebar, menu bar
+            </div>
+            <div style="background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+              <strong style="color: #e0e0e0;">Export Engine</strong><br>
+              PDF (Chromium print), HTML, DOCX (Pandoc)
+            </div>
+            <div style="background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+              <strong style="color: #e0e0e0;">Theme Manager</strong><br>
+              Load CSS themes, light/dark, custom CSS
+            </div>
+          </div>
+        </div>
+
+        <!-- IPC Bridge -->
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 8px; color: #888; font-size: 13px; min-width: 60px; text-align: center;">
+          <div>◄── IPC ──►</div>
+          <div style="font-size: 11px; color: #666;">contextBridge<br>preload.ts</div>
+        </div>
+
+        <!-- Renderer Process -->
+        <div style="flex: 1.4; border: 2px solid #666; border-radius: 12px; padding: 20px; background: #1a1a2e;">
+          <div style="font-weight: 700; font-size: 14px; margin-bottom: 16px; color: #e0e0e0; text-transform: uppercase; letter-spacing: 1px;">Renderer Process (React)</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+              <strong style="color: #e0e0e0;">Milkdown Editor</strong><br>
+              WYSIWYG editing, ProseMirror under the hood, plugin system
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <div style="flex:1; background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+                <strong style="color: #e0e0e0;">File Tree</strong><br>
+                Collapsible sidebar
+              </div>
+              <div style="flex:1; background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+                <strong style="color: #e0e0e0;">Outline</strong><br>
+                TOC panel
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <div style="flex:1; background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+                <strong style="color: #e0e0e0;">Tabs</strong><br>
+                Multi-file tabs
+              </div>
+              <div style="flex:1; background: #16213e; border: 1px solid #0f3460; border-radius: 8px; padding: 12px; color: #a8b4ce;">
+                <strong style="color: #e0e0e0;">Source Mode</strong><br>
+                CodeMirror 6 toggle
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>Key Decisions</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+      <strong>Electron + electron-vite</strong><br>
+      <span style="color: #888;">Fast dev server, TypeScript, React bundling built-in</span>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+      <strong>Milkdown for WYSIWYG</strong><br>
+      <span style="color: #888;">ProseMirror + remark, plugin-based, Markdown-native</span>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+      <strong>CodeMirror 6 for source mode</strong><br>
+      <span style="color: #888;">Toggle between WYSIWYG and raw Markdown</span>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px;">
+      <strong>Zustand for state</strong><br>
+      <span style="color: #888;">Lightweight, fits your stack preferences</span>
+    </div>
+  </div>
+</div>
