@@ -3,7 +3,7 @@ import { useEditorStore } from '../store/editor-store'
 import { useFileTreeStore } from '../store/file-tree-store'
 import { basename, dirname } from 'pathe'
 
-export function Welcome() {
+export function Welcome(): React.JSX.Element {
   const [recentFiles, setRecentFiles] = useState<string[]>([])
   const openTab = useEditorStore((s) => s.openTab)
   const setWorkspaceRoot = useFileTreeStore((s) => s.setWorkspaceRoot)
@@ -12,7 +12,7 @@ export function Welcome() {
     window.api.getRecentFiles().then(setRecentFiles)
   }, [])
 
-  const handleOpenFile = async () => {
+  const handleOpenFile = async (): Promise<void> => {
     const filePath = await window.api.showOpenDialog({
       filters: [{ name: 'Markdown', extensions: ['md', 'markdown'] }]
     })
@@ -23,12 +23,12 @@ export function Welcome() {
     }
   }
 
-  const handleOpenFolder = async () => {
+  const handleOpenFolder = async (): Promise<void> => {
     const path = await window.api.showOpenFolderDialog()
     if (path) setWorkspaceRoot(path)
   }
 
-  const handleOpenRecent = async (filePath: string) => {
+  const handleOpenRecent = async (filePath: string): Promise<void> => {
     const content = await window.api.readFile(filePath)
     openTab(filePath, content)
     window.api.addRecentFile(filePath)

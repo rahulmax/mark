@@ -25,7 +25,7 @@ interface EditorState {
 }
 
 let nextId = 0
-const generateId = () => `tab-${++nextId}`
+const generateId = (): string => `tab-${++nextId}`
 
 export const useEditorStore = create<EditorState>((set, get) => ({
   tabs: [],

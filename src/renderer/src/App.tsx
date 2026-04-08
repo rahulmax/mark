@@ -13,7 +13,7 @@ export function App(): React.JSX.Element {
 
   const tabs = useEditorStore((s) => s.tabs)
   const markSaved = useEditorStore((s) => s.markSaved)
-  const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout>>()
+  const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout>>(null)
 
   useEffect(() => {
     if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current)

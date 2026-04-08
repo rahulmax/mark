@@ -7,8 +7,8 @@ const api: MarkAPI = {
   readDir: (dirPath) => ipcRenderer.invoke('file:readDir', dirPath),
   showOpenDialog: (options) => ipcRenderer.invoke('dialog:openFile', options),
   showOpenFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
-  onFileChanged: (callback) => {
-    const handler = (_event: unknown, filePath: string) => callback(filePath)
+  onFileChanged: (callback): (() => void) => {
+    const handler = (_event: unknown, filePath: string): void => callback(filePath)
     ipcRenderer.on('file:changed', handler)
     return () => ipcRenderer.removeListener('file:changed', handler)
   },

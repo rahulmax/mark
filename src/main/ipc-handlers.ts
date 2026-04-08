@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { FileNode } from '../preload/index.d'
 import { getRecentFiles, addRecentFile } from './file-service'
 
-export function registerIpcHandlers() {
+export function registerIpcHandlers(): void {
   ipcMain.handle('file:read', async (_event, filePath: string) => {
     return readFile(filePath, 'utf-8')
   })
