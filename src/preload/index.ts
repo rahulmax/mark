@@ -1,22 +1,20 @@
-import { contextBridge } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+import { contextBridge, ipcRenderer } from 'electron'
+import type { MarkAPI } from './index.d'
 
-// Custom APIs for renderer
-const api = {}
-
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolation is enabled, otherwise
-// just add to the DOM global.
-if (process.contextIsolated) {
-  try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
-  } catch (error) {
-    console.error(error)
-  }
-} else {
-  // @ts-ignore (define in dts)
-  window.electron = electronAPI
-  // @ts-ignore (define in dts)
-  window.api = api
+const api: MarkAPI = {
+  readFile: (filePath) => ipcRenderer.invoke('file:read', filePath),
+  writeFile: (filePath, content) => ipcRenderer.invoke('file:write', filePath, content),
+  readDir: (dirPath) => ipcRenderer.invoke('file:readDir', dirPath),
+  showOpenDialog: (options) => ipcRenderer.invoke('dialog:openFile', options),
+  showOpenFolderDialog: () => ipcRenderer.invoke('dialog:openFolder'),
+  onFileChanged: (callback) => {
+    const handler = (_event: unknown, filePath: string) => callback(filePath)
+    ipcRenderer.on('file:changed', handler)
+    return () => ipcRenderer.removeListener('file:changed', handler)
+  },
+  getRecentFiles: () => ipcRenderer.invoke('recent:get'),
+  addRecentFile: (filePath) => ipcRenderer.invoke('recent:add', filePath),
+  getPlatform: () => process.platform
 }
+
+contextBridge.exposeInMainWorld('api', api)
