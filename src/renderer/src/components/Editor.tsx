@@ -1,6 +1,7 @@
 import { useEditorStore } from '../store/editor-store'
 import { WysiwygEditor } from './WysiwygEditor'
 import { SourceEditor } from './SourceEditor'
+import { Welcome } from './Welcome'
 
 export function EditorPanel(): React.JSX.Element {
   const activeTabId = useEditorStore((s) => s.activeTabId)
@@ -11,11 +12,7 @@ export function EditorPanel(): React.JSX.Element {
   const activeTab = tabs.find((t) => t.id === activeTabId)
 
   if (!activeTab) {
-    return (
-      <div className="editor-empty">
-        <p>Open a file to start editing</p>
-      </div>
-    )
+    return <Welcome />
   }
 
   if (editorMode === 'wysiwyg') {
