@@ -3,6 +3,7 @@ import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerIpcHandlers } from './ipc-handlers'
+import { createMenu } from './menu'
 
 function createWindow(): void {
   // Create the browser window.
@@ -19,6 +20,8 @@ function createWindow(): void {
       sandbox: false
     }
   })
+
+  createMenu(mainWindow)
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
