@@ -14,7 +14,8 @@ const api: MarkAPI = {
   },
   getRecentFiles: () => ipcRenderer.invoke('recent:get'),
   addRecentFile: (filePath) => ipcRenderer.invoke('recent:add', filePath),
-  getPlatform: () => process.platform
+  getPlatform: () => process.platform,
+  exportPDF: () => ipcRenderer.invoke('export:pdf')
 }
 
 contextBridge.exposeInMainWorld('api', api)

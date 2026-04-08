@@ -10,6 +10,7 @@ export interface MarkAPI {
   getRecentFiles: () => Promise<string[]>
   addRecentFile: (filePath: string) => Promise<void>
   getPlatform: () => string
+  exportPDF: () => Promise<void>
 }
 
 export interface FileNode {

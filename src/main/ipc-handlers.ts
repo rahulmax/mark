@@ -1,8 +1,9 @@
-import { ipcMain, dialog } from 'electron'
+import { ipcMain, dialog, BrowserWindow } from 'electron'
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { FileNode } from '../preload/index.d'
 import { getRecentFiles, addRecentFile } from './file-service'
+import { exportPDF } from './export-service'
 
 export function registerIpcHandlers(): void {
   ipcMain.handle('file:read', async (_event, filePath: string) => {
@@ -51,5 +52,10 @@ export function registerIpcHandlers(): void {
 
   ipcMain.handle('recent:add', async (_event, filePath: string) => {
     await addRecentFile(filePath)
+  })
+
+  ipcMain.handle('export:pdf', async (event) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    if (window) await exportPDF(window)
   })
 }
