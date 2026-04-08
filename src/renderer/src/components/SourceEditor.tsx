@@ -10,16 +10,16 @@ interface SourceEditorProps {
   onChange: (value: string) => void
 }
 
-const darkTheme = EditorView.theme(
+const editorTheme = EditorView.theme(
   {
     '&': {
       height: '100%',
       fontSize: '14px',
-      fontFamily: "'SF Mono', 'Fira Code', 'Consolas', monospace"
+      fontFamily: "var(--editor-font, 'SF Mono', 'Menlo', monospace)"
     },
     '.cm-content': {
       padding: '20px 24px',
-      caretColor: '#d4d4d4'
+      caretColor: 'var(--text-primary)'
     },
     '.cm-gutters': {
       background: 'var(--bg-secondary)',
@@ -34,7 +34,7 @@ const darkTheme = EditorView.theme(
       background: 'var(--bg-hover)'
     },
     '&.cm-focused .cm-cursor': {
-      borderLeftColor: '#d4d4d4'
+      borderLeftColor: 'var(--text-primary)'
     },
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': {
       background: 'var(--selection) !important'
@@ -68,7 +68,7 @@ export function SourceEditor({ content, onChange }: SourceEditorProps): React.JS
         syntaxHighlighting(defaultHighlightStyle),
         markdown(),
         keymap.of([...defaultKeymap, ...historyKeymap]),
-        darkTheme,
+        editorTheme,
         updateListener,
         EditorView.lineWrapping
       ]

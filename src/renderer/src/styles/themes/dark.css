@@ -1,21 +1,21 @@
 :root {
-  --bg-primary: #1e1e1e;
-  --bg-secondary: #181818;
-  --bg-tertiary: #252526;
+  --bg-primary: #1c1b19;
+  --bg-secondary: #161513;
+  --bg-tertiary: #242320;
   --bg-hover: rgba(255, 255, 255, 0.05);
   --bg-active: rgba(255, 255, 255, 0.08);
 
-  --border: #2a2a2a;
-  --border-subtle: #222;
+  --border: #2e2c27;
+  --border-subtle: #252320;
 
-  --text-primary: #d4d4d4;
-  --text-secondary: #888;
-  --text-muted: #555;
-  --text-accent: #6ab0f3;
+  --text-primary: #d1cdc4;
+  --text-secondary: #8a8578;
+  --text-muted: #5c5850;
+  --text-accent: #6aabe0;
 
-  --selection: rgba(106, 176, 243, 0.25);
-  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
-  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+  --selection: rgba(106, 171, 224, 0.2);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.22);
 
   --tab-active-bg: var(--bg-primary);
   --tab-inactive-bg: var(--bg-secondary);
@@ -25,15 +25,15 @@
   --sidebar-bg: var(--bg-secondary);
 
   --editor-bg: var(--bg-primary);
-  --editor-font: 'Georgia', 'Times New Roman', serif;
-  --editor-font-size: 16px;
-  --editor-line-height: 1.7;
-  --editor-max-width: 800px;
-  --editor-padding-x: 64px;
-  --editor-padding-y: 40px;
+  --editor-font: 'iA Writer Duo', 'iA Writer Mono', 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+  --editor-font-size: 17px;
+  --editor-line-height: 1.75;
+  --editor-max-width: 720px;
+  --editor-padding-x: 72px;
+  --editor-padding-y: 48px;
 
-  --heading-color: #e0e0e0;
-  --code-bg: #161616;
-  --code-border: #2a2a2a;
-  --link-color: #6ab0f3;
+  --heading-color: #e8e4db;
+  --code-bg: #1a1917;
+  --code-border: #2e2c27;
+  --link-color: #6aabe0;
 }
